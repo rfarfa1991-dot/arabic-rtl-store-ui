@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>مثال — arabic-rtl-store-ui</title>
+  <link rel="stylesheet" href="../styles/arabic-rtl-store-ui.css" />
+  <style>
+    body { font-family: system-ui, "Segoe UI", Tahoma, sans-serif; margin: 0; background: #fafbfc; }
+    main { max-width: 960px; margin: 0 auto; padding: 1.5rem 1rem 5rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+    .ph { position: absolute; inset: 0; display: grid; place-items: center; font-size: 3rem; }
+  </style>
+</head>
+<body>
+  <div class="arsu-announcement">شحن مجاني للطلبات فوق 200 ر.س</div>
+  <main>
+    <h1>منتجات مختارة</h1>
+    <div class="grid" id="products"></div>
+  </main>
+  <a class="arsu-whatsapp-float" id="wa" href="#" target="_blank" rel="noopener">واتساب</a>
+
+  <script type="module">
+    import { formatSAR, discountPercent, stockLabel, buildWhatsAppLink, productEnquiryMessage }
+      from "../src/index.js";
+
+    const products = [
+      { name: "سماعة لاسلكية", price: 199, oldPrice: 299, stock: 12, emoji: "🎧", hoverEmoji: "🎵" },
+      { name: "ساعة ذكية", price: 449, oldPrice: 449, stock: 3, emoji: "⌚", hoverEmoji: "🏃" },
+      { name: "حقيبة ظهر", price: 159, oldPrice: 219, stock: 0, emoji: "🎒", hoverEmoji: "✈️" },
+    ];
+
+    document.getElementById("products").innerHTML = products.map((p) => {
+      const off = discountPercent(p.oldPrice, p.price);
+      return `
+        <article class="arsu-card">
+          <div class="arsu-card__media">
+            ${off ? `<span class="arsu-card__badge">خصم ${off}%</span>` : ""}
+            <div class="ph">${p.emoji}</div>
+            <div class="ph arsu-card__img--hover" style="background:#eef7f1">${p.hoverEmoji}</div>
+          </div>
+          <div class="arsu-card__body">
+            <h3 class="arsu-card__title">${p.name}</h3>
+            <div class="arsu-card__price">
+              <span>${formatSAR(p.price)}</span>
+              ${off ? `<span class="arsu-card__price--old">${formatSAR(p.oldPrice)}</span>` : ""}
+            </div>
+            <div class="arsu-card__stock">${stockLabel(p.stock)}</div>
+          </div>
+        </article>`;
+    }).join("");
+
+    document.getElementById("wa").href = buildWhatsAppLink(
+      "0551234567",
+      productEnquiryMessage({ name: products[0].name, priceLabel: formatSAR(products[0].price) }),
+    );
+  </script>
+</body>
+</html>
