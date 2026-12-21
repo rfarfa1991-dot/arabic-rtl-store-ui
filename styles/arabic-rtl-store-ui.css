@@ -1,0 +1,127 @@
+/*
+ * arabic-rtl-store-ui — CSS components for Arabic RTL storefronts.
+ * Works with dir="rtl" pages on Salla, Zid, or any custom store.
+ * No framework required.
+ */
+
+:root {
+  --arsu-accent: #0a7d4f;
+  --arsu-accent-contrast: #ffffff;
+  --arsu-text: #1c2430;
+  --arsu-muted: #6b7686;
+  --arsu-border: #e4e8ee;
+  --arsu-surface: #ffffff;
+  --arsu-radius: 14px;
+  --arsu-shadow: 0 8px 24px rgba(16, 24, 40, 0.08);
+}
+
+/* Announcement bar */
+.arsu-announcement {
+  background: var(--arsu-accent);
+  color: var(--arsu-accent-contrast);
+  text-align: center;
+  padding: 0.55rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+/* Product card with second-image-on-hover */
+.arsu-card {
+  background: var(--arsu-surface);
+  border: 1px solid var(--arsu-border);
+  border-radius: var(--arsu-radius);
+  overflow: hidden;
+  color: var(--arsu-text);
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+.arsu-card:hover {
+  box-shadow: var(--arsu-shadow);
+  transform: translateY(-2px);
+}
+.arsu-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: #f4f6f8;
+}
+.arsu-card__media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.arsu-card__media img.arsu-card__img--hover {
+  opacity: 0;
+}
+.arsu-card:hover .arsu-card__media img.arsu-card__img--hover,
+.arsu-card:focus-within .arsu-card__media img.arsu-card__img--hover {
+  opacity: 1;
+  transform: scale(1.04);
+}
+.arsu-card__badge {
+  position: absolute;
+  top: 0.6rem;
+  inset-inline-start: 0.6rem;
+  background: var(--arsu-accent);
+  color: var(--arsu-accent-contrast);
+  border-radius: 999px;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  z-index: 1;
+}
+.arsu-card__body {
+  padding: 0.9rem 1rem 1.1rem;
+}
+.arsu-card__title {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+.arsu-card__price {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-weight: 800;
+}
+.arsu-card__price--old {
+  color: var(--arsu-muted);
+  font-weight: 500;
+  text-decoration: line-through;
+  font-size: 0.9em;
+}
+.arsu-card__stock {
+  color: var(--arsu-muted);
+  font-size: 0.85rem;
+  margin-top: 0.3rem;
+}
+
+/* Floating WhatsApp button (RTL-aware: sits at inline-end) */
+.arsu-whatsapp-float {
+  position: fixed;
+  bottom: 1.1rem;
+  inset-inline-end: 1.1rem;
+  z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #25d366;
+  color: #ffffff;
+  border-radius: 999px;
+  padding: 0.7rem 1.1rem;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--arsu-shadow);
+}
+.arsu-whatsapp-float:hover {
+  filter: brightness(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arsu-card,
+  .arsu-card__media img {
+    transition: none;
+  }
+}
