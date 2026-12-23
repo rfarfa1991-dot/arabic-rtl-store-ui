@@ -16,12 +16,13 @@
   <div class="arsu-announcement">شحن مجاني للطلبات فوق 200 ر.س</div>
   <main>
     <h1>منتجات مختارة</h1>
+    <p><span class="arsu-countdown" id="countdown"></span></p>
     <div class="grid" id="products"></div>
   </main>
   <a class="arsu-whatsapp-float" id="wa" href="#" target="_blank" rel="noopener">واتساب</a>
 
   <script type="module">
-    import { formatSAR, discountPercent, stockLabel, buildWhatsAppLink, productEnquiryMessage }
+    import { formatSAR, discountPercent, stockLabel, buildWhatsAppLink, productEnquiryMessage, formatCountdownArabic }
       from "../src/index.js";
 
     const products = [
@@ -49,6 +50,10 @@
           </div>
         </article>`;
     }).join("");
+
+    const offerEnd = new Date(Date.now() + 2 * 86400000 + 5 * 3600000);
+    document.getElementById("countdown").textContent =
+      formatCountdownArabic(offerEnd, { arabicDigits: true });
 
     document.getElementById("wa").href = buildWhatsAppLink(
       "0551234567",
