@@ -1,1 +1,31 @@
-{"description":"Arabic RTL utilities and CSS components for e-commerce stores (Salla, Zid, and custom storefronts)","engines":{"node":">=18"},"exports":{".":{"default":"./src/index.js","types":"./src/index.d.ts"},"./styles.css":"./styles/arabic-rtl-store-ui.css"},"keywords":["arabic","rtl","ecommerce","salla","zid","saudi","store-ui"],"license":"MIT","main":"src/index.js","name":"arabic-rtl-store-ui","scripts":{"test":"node --test"},"type":"module","types":"src/index.d.ts","version":"0.1.0"}
+{
+  "description": "Arabic RTL utilities and CSS components for Saudi and Gulf e-commerce stores (Salla, Zid, and custom storefronts)",
+  "engines": {
+    "node": ">=18"
+  },
+  "exports": {
+    ".": {
+      "default": "./src/index.js",
+      "types": "./src/index.d.ts"
+    },
+    "./styles.css": "./styles/arabic-rtl-store-ui.css"
+  },
+  "keywords": [
+    "arabic",
+    "rtl",
+    "ecommerce",
+    "salla",
+    "zid",
+    "saudi",
+    "store-ui"
+  ],
+  "license": "MIT",
+  "main": "src/index.js",
+  "name": "arabic-rtl-store-ui",
+  "scripts": {
+    "test": "node --test"
+  },
+  "type": "module",
+  "types": "src/index.d.ts",
+  "version": "0.2.0"
+}

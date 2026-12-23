@@ -1,6 +1,6 @@
 # arabic-rtl-store-ui
 
-أدوات ومكونات عربية RTL للمتاجر الإلكترونية السعودية — تنسيق أسعار بالريال، روابط واتساب، وبطاقة منتج بصورة ثانية عند المرور. تعمل مع متاجر سلة وزد والمتاجر المخصصة، بدون أي إطار عمل.
+أدوات ومكونات عربية RTL للمتاجر الإلكترونية السعودية والخليجية — تنسيق أسعار بالريال وعملات الخليج، عدّاد عروض بالعربية، روابط واتساب، وبطاقة منتج بصورة ثانية عند المرور. تعمل مع متاجر سلة وزد والمتاجر المخصصة، بدون أي إطار عمل.
 
 Arabic RTL utilities and CSS components for Saudi e-commerce stores (Salla, Zid, and custom storefronts): SAR price formatting, WhatsApp deep links, and a product card with second-image-on-hover. Zero dependencies, framework-agnostic.
 
@@ -19,10 +19,15 @@ import {
   buildWhatsAppLink,
   productEnquiryMessage,
   stockLabel,
+  formatPrice,
+  formatCountdownArabic,
 } from "arabic-rtl-store-ui";
 
 formatSAR(1099);                       // "1,099 ر.س"
 formatSAR(599, { arabicDigits: true }); // "٥٩٩ ر.س"
+formatPrice(250, "AED");                // "250 د.إ"
+formatPrice(12.5, "KWD");               // "12.500 د.ك"
+formatCountdownArabic("2026-12-31T23:59:59"); // "ينتهي العرض خلال ٨ أيام و..."
 discountPercent(299, 199);              // 33
 stockLabel(3);                          // "كمية محدودة"
 
@@ -66,6 +71,8 @@ buildWhatsAppLink(
 | الأداة | الوصف |
 | --- | --- |
 | `formatSAR` | تنسيق سعر بالريال مع خيار الأرقام العربية |
+| `formatPrice` | تنسيق سعر بعملات الخليج: ريال، درهم، ريال قطري، دينار كويتي/بحريني، ريال عماني |
+| `timeUntil` / `formatCountdownArabic` | عدّاد عروض بصيغ عربية صحيحة: يومان، ٥ ساعات، ٤٥ دقيقة |
 | `toArabicDigits` / `toWesternDigits` | تحويل الأرقام بين 123 و١٢٣ |
 | `discountPercent` | نسبة الخصم بين السعرين |
 | `normalizeSaudiPhone` | تطبيع رقم جوال سعودي لأي صيغة شائعة |
@@ -74,7 +81,7 @@ buildWhatsAppLink(
 | `stockLabel` | حالة مخزون بالعربية: متوفر / كمية محدودة / نفدت الكمية |
 | `isNewProduct` | شارة "جديد" حسب تاريخ الإضافة |
 | `truncateTitle` | قص عنوان المنتج عند حد كلمة |
-| CSS | شريط إعلانات، بطاقة منتج بصورة ثانية عند المرور، زر واتساب عائم |
+| CSS | شريط إعلانات، بطاقة منتج بصورة ثانية عند المرور، زر واتساب عائم، عدّاد عروض |
 
 ## التطوير والاختبار
 
@@ -87,8 +94,8 @@ npm test
 ## خارطة الطريق
 
 - [ ] مكونات React اختيارية فوق نفس الأدوات
-- [ ] تنسيق أسعار لعملات خليجية أخرى (درهم، دينار، ريال قطري)
-- [ ] عدّاد تنازلي للعروض بالعربية
+- [x] تنسيق أسعار لعملات خليجية أخرى (درهم، دينار، ريال قطري)
+- [x] عدّاد تنازلي للعروض بالعربية
 - [ ] أمثلة تركيب داخل قوالب سلة وزد
 
 ## المساهمة
