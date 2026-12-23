@@ -82,3 +82,41 @@ test("truncateTitle cuts at word boundaries", () => {
   assert.ok(truncated.length <= 31);
   assert.ok(truncated.endsWith("…"));
 });
+
+import { formatPrice, GULF_CURRENCIES, timeUntil, formatCountdownArabic } from "../src/index.js";
+
+test("formatPrice formats Gulf currencies", () => {
+  assert.equal(formatPrice(599, "SAR"), "599 ر.س");
+  assert.equal(formatPrice(250, "AED"), "250 د.إ");
+  assert.equal(formatPrice(12.5, "KWD"), "12.500 د.ك");
+  assert.equal(formatPrice(12.5, "KWD", { arabicDigits: true }), "١٢٫٥٠٠ د.ك");
+  assert.equal(formatPrice(99.99, "QAR"), "99.99 ر.ق");
+  assert.equal(Object.keys(GULF_CURRENCIES).length, 6);
+  assert.throws(() => formatPrice(10, "USD"), TypeError);
+  assert.throws(() => formatPrice(Number.NaN, "SAR"), TypeError);
+});
+
+test("timeUntil splits remaining time and detects the end", () => {
+  const now = new Date("2026-12-23T00:00:00Z");
+  const parts = timeUntil("2026-12-25T05:30:15Z", { now });
+  assert.deepEqual(parts, { days: 2, hours: 5, minutes: 30, seconds: 15, ended: false });
+  assert.equal(timeUntil("2026-12-22T00:00:00Z", { now }).ended, true);
+  assert.throws(() => timeUntil("not-a-date", { now }), TypeError);
+});
+
+test("formatCountdownArabic uses correct Arabic plurals", () => {
+  const now = new Date("2026-12-23T00:00:00Z");
+  assert.equal(
+    formatCountdownArabic("2026-12-25T05:00:00Z", { now }),
+    "ينتهي العرض خلال يومان و5 ساعات",
+  );
+  assert.equal(
+    formatCountdownArabic("2026-12-23T03:00:00Z", { now, arabicDigits: true }),
+    "ينتهي العرض خلال ٣ ساعات",
+  );
+  assert.equal(
+    formatCountdownArabic("2026-12-23T00:45:00Z", { now }),
+    "ينتهي العرض خلال 45 دقيقة",
+  );
+  assert.equal(formatCountdownArabic("2026-12-22T00:00:00Z", { now }), "انتهى العرض");
+});
