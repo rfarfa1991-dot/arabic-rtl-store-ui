@@ -34,3 +34,42 @@ export declare function isNewProduct(
 ): boolean;
 
 export declare function truncateTitle(title: string, maxLength?: number): string;
+
+export interface GulfCurrencyInfo {
+  label: string;
+  name: string;
+  decimals: number;
+}
+export declare const GULF_CURRENCIES: Record<string, GulfCurrencyInfo>;
+export interface FormatPriceOptions {
+  arabicDigits?: boolean;
+  showCurrency?: boolean;
+  decimals?: number;
+}
+export declare function formatPrice(
+  amount: number,
+  currency?: string,
+  options?: FormatPriceOptions,
+): string;
+
+export interface TimeUntilParts {
+  days: number;
+  hours: number;
+  minutes: number;
+  seconds: number;
+  ended: boolean;
+}
+export declare function timeUntil(
+  target: string | Date,
+  options?: { now?: Date },
+): TimeUntilParts;
+export interface FormatCountdownOptions {
+  now?: Date;
+  arabicDigits?: boolean;
+  prefix?: string;
+  endedText?: string;
+}
+export declare function formatCountdownArabic(
+  target: string | Date,
+  options?: FormatCountdownOptions,
+): string;
